@@ -1,14 +1,16 @@
 # AquaLens AI
 
-AquaLens AI is a desktop application for analyzing underwater video footage to detect and count fish. It uses a two-phase pipeline combining fast OpenCV heuristics with a custom-trained YOLO model for accurate fish detection and segmentation.
+AquaLens AI is a desktop application for analyzing underwater video footage to detect and count fish. Fast OpenCV heuristics pick the most promising frames, and a custom-trained YOLO26 segmentation model detects and counts fish only on those frames.
+
+Built by a team of seven at the Summit of AI in Latam (SALA) 2026 hackathon at USFQ, where it received an honorable mention.
 
 ## Features
 
 - **Video Import**: Drag-and-drop or file dialog support for video files (MP4, AVI, MKV, MOV, WMV, FLV)
-- **Two-Phase Analysis Pipeline**:
+- **Four-Phase Analysis Pipeline**:
   - **Phase 1 (Fast Scan)**: OpenCV-based blob detection and edge analysis to quickly identify frames with high fish density
   - **Phase 2 (Ranking)**: Frames are ranked by a combined fish suspicion score
-  - **Phase 3 (YOLO Inference)**: Top candidate frames are processed with YOLOv26s-seg for accurate fish detection and segmentation
+  - **Phase 3 (YOLO Inference)**: Top candidate frames are processed with YOLO26s-seg for accurate fish detection and segmentation
   - **Phase 4 (Decision)**: Final results showing detected fish with bounding boxes and segmentation masks
 - **ROI Calibration**: Draw exclusion polygons to ignore specific areas (e.g., bubbles, equipment, PVC pipes)
 - **Live Preview**: Real-time chart and video preview during scanning
@@ -106,7 +108,7 @@ All sampled frames are sorted by their fish suspicion score in descending order.
 
 ### Phase 3: YOLO Inference
 
-The top candidate frames are processed through a custom-trained YOLOv26s segmentation model. This model detects:
+The top candidate frames are processed through a custom-trained YOLO26s segmentation model. This model detects:
 - **Fish** (class 0) - with instance segmentation masks
 - **PVC Pipes** (class 1) - equipment markers commonly found in BRUV footage
 
@@ -125,7 +127,7 @@ The YOLO model was trained using the following workflow (see `sam3_yolo_train.ip
    - **Pipe-Fish Filtering**: Fish detections with >20% overlap with pipes are removed
 
 3. **Training Configuration**
-   - Model: YOLOv26s-seg (segmentation variant)
+   - Model: YOLO26s-seg (segmentation variant)
    - Epochs: 100
    - Image size: 644×644
    - Optimizer: MuSGD (momentum-based SGD optimized for YOLO26)
